@@ -214,7 +214,7 @@ export const getUserEditableObjects = (
   }).then(res => res.json?.result);
 
 export const getFilteredChartsandDashboards = (
-  addDangerToast: (arg1: string, arg2: any) => any,
+  addDangerToast: (arg1: string, arg2: unknown) => unknown,
   filters: Filter[],
   dashboardSelectColumns?: string[],
   chartSelectColumns?: string[],
@@ -246,11 +246,11 @@ export const getFilteredChartsandDashboards = (
 export const getRecentActivityObjs = (
   userId: string | number,
   recent: string,
-  addDangerToast: (arg1: string, arg2: any) => any,
+  addDangerToast: (arg1: string, arg2: unknown) => unknown,
   filters: Filter[],
 ) =>
   SupersetClient.get({ endpoint: recent }).then(recentsRes => {
-    const res: any = {};
+    const res: Record<string, unknown> = {};
     const distinctRes = lruCache<RecentActivity>(6);
     recentsRes.json.result.reverse().forEach((record: RecentActivity) => {
       distinctRes.set(record.item_url, record);
@@ -472,7 +472,7 @@ export const CardStyles = styled.div`
 `;
 
 export /* eslint-disable no-underscore-dangle */
-const isNeedsPassword = (payload: any) =>
+const isNeedsPassword = (payload: { _schema?: string[] }) =>
   typeof payload === 'object' &&
   Array.isArray(payload._schema) &&
   !!payload._schema?.find(
@@ -480,7 +480,7 @@ const isNeedsPassword = (payload: any) =>
   );
 
 export /* eslint-disable no-underscore-dangle */
-const isNeedsSSHPassword = (payload: any) =>
+const isNeedsSSHPassword = (payload: { _schema?: string[] }) =>
   typeof payload === 'object' &&
   Array.isArray(payload._schema) &&
   !!payload._schema?.find(
