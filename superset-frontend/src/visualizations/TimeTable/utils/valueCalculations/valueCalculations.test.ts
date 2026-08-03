@@ -25,7 +25,9 @@ import {
 } from './valueCalculations';
 import type { ColumnConfig, Entry } from '../../types';
 
-// eslint-disable-next-line no-restricted-globals -- TODO: Migrate from describe blocks
+// TODO: Migrate from describe() to test() blocks following modern testing best practices
+// See https://kentcdodds.com/blog/avoid-nesting-when-youre-testing
+// This requires flattening nested describe blocks into descriptive test names
 describe('valueCalculations', () => {
   const mockEntries: Entry[] = [
     { time: '2023-01-03', sales: 300, price: 30 },
